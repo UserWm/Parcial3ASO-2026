@@ -1,0 +1,289 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>¡Lo lograste! - El INGE</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #10152e, #192d55, #351c56);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 100%;
+    max-width: 850px;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    animation: aparecer 1.5s ease;
+}
+
+.badge {
+    display: inline-block;
+    padding: 10px 22px;
+    border: 1px solid #ffd166;
+    border-radius: 30px;
+    color: #ffd166;
+    letter-spacing: 2px;
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: clamp(35px, 7vw, 65px);
+    color: #ffd166;
+    text-shadow: 0 0 20px #ffb703;
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    font-size: 19px;
+    color: #d8e4ff;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: rgba(255,255,255,0.09);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 22px;
+    padding: 35px;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.3);
+    text-align: left;
+}
+
+.card p {
+    font-size: 17px;
+    line-height: 1.9;
+    margin-bottom: 17px;
+    color: #f0f3ff;
+}
+
+.highlight {
+    color: #ffd166;
+    font-weight: bold;
+}
+
+.signature {
+    text-align: right;
+    margin-top: 30px;
+    color: #ffd166;
+    font-size: 25px;
+    font-weight: bold;
+    font-style: italic;
+}
+
+.graduation {
+    font-size: 65px;
+    margin-bottom: 15px;
+    animation: flotar 3s infinite ease-in-out;
+}
+
+.footer {
+    margin-top: 25px;
+    color: #b8c6e8;
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+button {
+    margin-top: 25px;
+    padding: 14px 30px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(90deg, #ffd166, #ff9f1c);
+    color: #18213e;
+    font-weight: bold;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 25px #ffd166;
+}
+
+/* Confeti */
+
+.confetti {
+    position: fixed;
+    top: -20px;
+    width: 9px;
+    height: 13px;
+    z-index: 1;
+    animation: caer linear infinite;
+}
+
+@keyframes caer {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+    }
+}
+
+@keyframes flotar {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-15px); }
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: translateY(40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media(max-width: 600px) {
+    .card {
+        padding: 23px;
+    }
+
+    .card p {
+        font-size: 15px;
+    }
+
+    .signature {
+        font-size: 21px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="badge">✦ UN LOGRO MÁS EN TU VIDA ✦</div>
+
+    <div class="graduation">🎓</div>
+
+    <h1>¡LO LOGRASTE!</h1>
+
+    <div class="subtitle">
+        Hoy celebramos mucho más que el final de un ciclo...
+    </div>
+
+    <div class="card">
+
+        <p>
+            Has llegado hasta este punto en tu inicio de carrera
+            y te felicito. Te invito a que continúes tu formación
+            profesional a pesar de todas las adversidades.
+        </p>
+
+        <p>
+            Traté de ser duro en este curso para forjarte y que
+            seas un buen profesional. Hoy por hoy, independiente
+            de tus calificaciones, pases o no, <span class="highlight">
+            ya no eres el mismo novato que inició el ciclo en julio.</span>
+        </p>
+
+        <p>
+            Este no es el fin, simplemente la conclusión de una
+            parte del aprendizaje de una de las áreas de este
+            <span class="highlight">TITÁN DE PROFESIÓN.</span>
+        </p>
+
+        <p>
+            Como docente te estimo, te aprecio mucho y te deseo
+            lo mejor en lo que resta de tu formación.
+        </p>
+
+        <div class="signature">
+            Att. El INGE. 👨‍💻
+        </div>
+
+    </div>
+
+    <button onclick="celebrar()">
+        🎉 ¡CELEBRAR ESTE LOGRO!
+    </button>
+
+    <div class="footer">
+        EL CAMINO APENAS COMIENZA · NUNCA DEJES DE APRENDER
+    </div>
+
+</div>
+
+<script>
+
+// Crear confeti aleatorio
+
+const colores = [
+    "#ffd166",
+    "#ff595e",
+    "#06d6a0",
+    "#4cc9f0",
+    "#c77dff",
+    "#ffffff"
+];
+
+function crearConfeti() {
+    for (let i = 0; i < 100; i++) {
+        const confeti = document.createElement("div");
+
+        confeti.classList.add("confetti");
+
+        confeti.style.left = Math.random() * 100 + "vw";
+        confeti.style.backgroundColor =
+            colores[Math.floor(Math.random() * colores.length)];
+
+        confeti.style.animationDuration =
+            (3 + Math.random() * 5) + "s";
+
+        confeti.style.animationDelay =
+            Math.random() * 5 + "s";
+
+        confeti.style.borderRadius =
+            Math.random() > 0.5 ? "50%" : "2px";
+
+        document.body.appendChild(confeti);
+    }
+}
+
+function celebrar() {
+    for (let i = 0; i < 80; i++) {
+        const confeti = document.createElement("div");
+
+        confeti.className = "confetti";
+        confeti.style.left = Math.random() * 100 + "vw";
+        confeti.style.backgroundColor =
+            colores[Math.floor(Math.random() * colores.length)];
+
+        confeti.style.animationDuration =
+            (2 + Math.random() * 3) + "s";
+
+        confeti.style.animationDelay = "0s";
+
+        document.body.appendChild(confeti);
+
+        setTimeout(() => confeti.remove(), 6000);
+    }
+}
+
+crearConfeti();
+
+</script>
+
+</body>
+</html>
